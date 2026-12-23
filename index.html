@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Velvetique Beauty — Radiant Skin. Real Confidence.</title>
+<!-- VERSION v15 - live chat via GUN -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--rose:#b9827e;--rose-dark:#9a6561;--ink:#3b2d2d;--muted:#836f6d;--bg:#fdf8f7;--line:#efe1de}
+html,body{height:auto;min-height:100%;overflow-x:hidden}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-y:auto}
+body.chat-open{overflow:hidden}
+button{font:inherit;cursor:pointer;border:none;background:none;-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}
+.hidden{display:none !important}
+.announce{background:#b98a86;color:#fff;font-size:12px;padding:9px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.announce .socials{display:flex;gap:14px;opacity:.9}
+@media(max-width:700px){.announce .socials{display:none}.announce{justify-content:center;text-align:center}}
+header{position:sticky;top:0;z-index:200;background:#fff;border-bottom:1px solid var(--line)}
+.nav{max-width:1180px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:24px}
+.brand{font-family:'Playfair Display',serif;font-size:22px;letter-spacing:.16em;font-weight:600;line-height:1}
+.brand small{display:block;font-family:'Inter',sans-serif;font-size:9px;letter-spacing:.42em;color:var(--muted);margin-top:5px;font-weight:400}
+nav.links{display:flex;gap:26px;margin-left:auto;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:#5b4a48}
+nav.links a{padding-bottom:5px;border-bottom:2px solid transparent}
+nav.links a.active,nav.links a:hover{color:var(--rose);border-bottom-color:var(--rose)}
+.nav-icons{display:flex;gap:16px;color:#5b4a48;font-size:16px}
+@media(max-width:960px){nav.links{display:none}}
+.hero{background:linear-gradient(135deg,#f7e9e6 0%,#eed7d2 55%,#e8cbc5 100%);padding:52px 24px 70px}
+.hero-inner{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.eyebrow{font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--rose-dark);font-weight:600}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(34px,5vw,58px);line-height:1.06;font-weight:600;margin:14px 0 18px}
+.hero p{color:#6b5755;max-width:420px;font-size:15px}
+.btn{display:inline-block;background:var(--rose);color:#fff;padding:14px 30px;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;border-radius:2px;margin-top:26px;transition:.2s}
+.btn:hover{background:var(--rose-dark)}
+.stage{position:relative;height:470px;touch-action:pan-y}
+#bottle-canvas{position:relative;z-index:1;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
+#bottle-canvas:active{cursor:grabbing}
+.bottle-fallback{position:relative;z-index:1;width:100%;height:100%;display:grid;place-items:center;touch-action:pan-y}
+.bottle-fallback svg{height:84%;width:auto;filter:drop-shadow(0 18px 22px rgba(120,80,76,.25))}
+.stage::after{content:'';position:absolute;left:50%;bottom:26px;transform:translateX(-50%);width:58%;height:34px;background:radial-gradient(ellipse at center,rgba(120,80,76,.30),rgba(120,80,76,0) 70%);filter:blur(5px);z-index:0}
+.stage-ctrl{position:absolute;bottom:0;left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:2;touch-action:manipulation}
+.chip{background:rgba(255,255,255,.85);border:1px solid var(--line);padding:7px 14px;border-radius:999px;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#6b5755}
+.chip:hover{background:#fff}
+@media(max-width:860px){.hero-inner{grid-template-columns:1fr;gap:10px}.stage{height:380px}}
+.trust{max-width:1180px;margin:-30px auto 0;background:#fff;border:1px solid var(--line);border-radius:4px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:20px 24px;position:relative;z-index:5;box-shadow:0 8px 24px rgba(150,100,95,.08)}
+.trust>div{display:flex;gap:10px;align-items:center}
+.trust .ico{font-size:20px;color:var(--rose)}
+.trust strong{display:block;font-size:12px}
+.trust span{color:var(--muted);font-size:11px}
+@media(max-width:760px){.trust{grid-template-columns:1fr 1fr;margin:-20px 16px 0}}
+.section{max-width:1180px;margin:0 auto;padding:56px 24px}
+.section h2{font-family:'Playfair Display',serif;font-size:26px;text-align:center;letter-spacing:.06em;margin-bottom:8px}
+.section .rule{width:44px;height:2px;background:var(--rose);margin:0 auto 34px}
+.cats{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;text-align:center}
+.cat-circle{width:100%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:linear-gradient(140deg,#f7e7e4,#e9cfca);color:#c08b86;margin-bottom:12px;transition:.25s}
+.cat-circle:hover{transform:translateY(-4px)}
+.cat-circle svg{width:40%}
+.cats p{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#5b4a48}
+@media(max-width:860px){.cats{grid-template-columns:repeat(3,1fr);gap:24px 14px}}
+.sale{display:grid;grid-template-columns:1fr 1fr;max-width:1180px;margin:0 auto;border-radius:4px;overflow:hidden}
+.sale-left{background:linear-gradient(160deg,#c08c86,#a9756f);color:#fff;padding:56px 46px;display:flex;flex-direction:column;justify-content:center}
+.sale-left h3{font-family:'Playfair Display',serif;font-size:34px;line-height:1.15;margin:10px 0 14px}
+.sale-left p{font-size:14px;opacity:.92;max-width:320px}
+.sale-left .btn{background:#fff;color:var(--rose-dark)}
+.sale-right{background:linear-gradient(140deg,#f2e3e0,#e2c9c4);min-height:300px;display:grid;place-items:center;color:#c08b86}
+.sale-right svg{width:120px;opacity:.7}
+@media(max-width:760px){.sale{grid-template-columns:1fr}.sale-left{padding:38px 26px}}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:4px;padding:18px;text-align:center;position:relative;transition:.2s}
+.card:hover{box-shadow:0 10px 26px rgba(150,100,95,.10);transform:translateY(-3px)}
+.card .heart{position:absolute;top:12px;right:14px;color:#c9aaa6;font-size:14px}
+.card .pimg{height:110px;margin:6px auto 12px;display:grid;place-items:center;color:#c08b86}
+.card h4{font-size:12.5px;font-weight:500;line-height:1.45;min-height:38px}
+.price{color:var(--rose-dark);font-weight:600;font-size:13px;margin:6px 0}
+.stars{font-size:10.5px;color:#c9a86a;margin-bottom:10px}
+.add{width:100%;background:var(--rose);color:#fff;padding:10px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;border-radius:2px}
+.add:hover{background:var(--rose-dark)}
+@media(max-width:860px){.products{grid-template-columns:1fr 1fr}}
+footer{background:#3d2c2e;color:#e8d6d4;margin-top:60px}
+.foot{max-width:1180px;margin:0 auto;padding:48px 24px 28px;display:grid;grid-template-columns:1.4fr 1fr 1fr 1.4fr;gap:32px}
+footer h5{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:#fff;margin-bottom:14px}
+footer a,footer p{font-size:12.5px;color:#c9b2af;line-height:1.9}
+footer a:hover{color:#fff}
+.sub-row{display:flex;gap:8px;margin-top:12px}
+.sub-row input{flex:1;padding:11px;background:#fff;border:none;border-radius:2px;font-size:12px}
+.sub-row button{background:var(--rose);color:#fff;padding:0 16px;border-radius:2px;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase}
+.foot-bottom{max-width:1180px;margin:0 auto;padding:16px 24px 28px;display:flex;justify-content:space-between;align-items:center;gap:14px;border-top:1px solid #4d3b3d;font-size:11px;color:#9b8482;flex-wrap:wrap}
+.owner-link{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#fff;padding:8px 14px;background:var(--rose);border-radius:3px;font-weight:600}
+.owner-link:hover{background:var(--rose-dark)}
+@media(max-width:860px){.foot{grid-template-columns:1fr 1fr}}
+.chat-panel{background:#fff;display:flex;flex-direction:column;font-family:'Inter',system-ui,sans-serif}
+.chat-head{background:#fff;color:#222;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ececec;min-height:62px;gap:10px;position:relative;flex-shrink:0}
+.chat-back{width:44px;height:44px;display:grid;place-items:center;flex-shrink:0;border-radius:50%}
+.chat-back svg{width:26px;height:26px}
+.chat-peer{display:flex;align-items:center;gap:10px;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:60%}
+.peer-avatar{width:38px;height:38px;border-radius:50%;overflow:hidden;flex-shrink:0;background:linear-gradient(140deg,#f2d7d3,#d9b0aa);display:grid;place-items:center;border:1px solid #eee}
+.peer-avatar svg{width:100%;height:100%}
+.peer-name-blur{font-size:17px;font-weight:500;color:#777;filter:blur(4px);user-select:none;white-space:nowrap;letter-spacing:.02em}
+.live-dot{width:8px;height:8px;border-radius:50%;background:#bbb;display:inline-block;margin-left:6px;transition:.3s}
+.live-dot.on{background:#2ecc71;box-shadow:0 0 8px rgba(46,204,113,.6)}
+.chat-dots{width:44px;height:44px;display:grid;place-items:center;flex-shrink:0;color:#ff4b5c;font-size:26px;font-weight:700;letter-spacing:2px;line-height:1;border-radius:50%}
+.chat-menu{position:absolute;top:62px;right:12px;background:#fff;border:1px solid #e5e5e5;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.18);z-index:10001;display:flex;flex-direction:column;min-width:250px;overflow:hidden}
+.chat-menu button{padding:12px 16px;text-align:left;font-size:14px;color:#222;border-bottom:1px solid #f0f0f0}
+.chat-menu button:last-child{border-bottom:none}
+.chat-menu button:active{background:#f5f5f5}
+.chat-messages{flex:1;overflow-y:auto;padding:18px 16px 20px;background:#fff;display:flex;flex-direction:column;-webkit-overflow-scrolling:touch}
+.match-banner{text-align:center;font-size:11.5px;letter-spacing:.08em;color:#999;text-transform:uppercase;margin:52px 0 16px}
+.match-banner span{color:#b9b9b9}
+.time-divider{text-align:center;font-size:11.5px;color:#999;margin:12px 0 10px}
+.msg-row{display:flex;align-items:flex-end;gap:8px;margin:2px 0;width:100%}
+.msg-row.self{justify-content:flex-end}
+.msg-row.other{justify-content:flex-start}
+.msg-avatar{width:34px;height:34px;border-radius:50%;overflow:hidden;flex-shrink:0;background:linear-gradient(140deg,#f2d7d3,#d9b0aa);display:grid;place-items:center;margin-bottom:2px}
+.msg-avatar svg{width:100%;height:100%}
+.msg-bubble{max-width:74%;padding:10px 14px;font-size:16px;line-height:1.35;border-radius:19px;word-break:break-word;cursor:pointer;transition:opacity .15s;user-select:none}
+.msg-bubble:active{opacity:.8}
+.msg-row.self .msg-bubble{background:#2b8cff;color:#fff;border-bottom-right-radius:5px}
+.msg-row.other .msg-bubble{background:#e9e9eb;color:#111;border-bottom-left-radius:5px}
+.msg-sticker{font-size:58px;line-height:1;background:transparent !important;border:none !important;padding:2px 4px !important;cursor:pointer}
+.msg-bubble.msg-media{padding:0 !important;background:#e9e9eb !important;overflow:hidden;position:relative;border-radius:18px;cursor:default;min-width:120px;max-width:78%;user-select:auto !important;-webkit-user-select:auto !important;-webkit-touch-callout:default !important}
+.msg-row.self .msg-bubble.msg-media{background:#2b8cff !important}
+.msg-bubble.msg-media img,.msg-bubble.msg-media video{display:block;width:100%;height:auto;max-height:340px;object-fit:cover;border-radius:18px;background:#111;-webkit-touch-callout:default !important;-webkit-user-select:auto !important;user-select:auto !important;-webkit-user-drag:auto !important;pointer-events:auto !important}
+.msg-bubble.msg-media-loading{padding:14px 16px;font-size:13px;color:#888;background:#f2f2f4 !important;border-radius:18px;border:none !important}
+.media-del{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:12px;display:grid;place-items:center;z-index:5;line-height:1}
+.media-del:active{background:rgba(0,0,0,.8)}
+.chat-input-row{display:flex;align-items:center;gap:8px;padding:9px 12px;border-top:1px solid #ececec;background:#fafafa;flex-shrink:0}
+.gif-btn{width:42px;height:42px;border-radius:50%;background:#2699fb;color:#fff;font-weight:700;font-size:13px;display:grid;place-items:center;flex-shrink:0;letter-spacing:.02em}
+.gif-btn:active{background:#1b7fd6}
+.attach-btn{width:42px;height:42px;border-radius:50%;background:#e9e9eb;color:#333;font-size:20px;display:grid;place-items:center;flex-shrink:0;line-height:1}
+.attach-btn:active{background:#dcdce0}
+.chat-input-row input{flex:1;padding:11px 16px;border:1px solid #dcdcdc;border-radius:22px;font-size:16px;outline:none;background:#fff;color:#111;min-width:0}
+.chat-input-row input::placeholder{color:#b7b7b7}
+.chat-input-row input:focus{border-color:#c9c9c9}
+.send-btn{color:#bbb;font-size:16px;font-weight:500;padding:6px 4px;flex-shrink:0}
+.send-btn.active{color:#2699fb}
+.sticker-tray{display:flex;gap:8px;flex-wrap:wrap;padding:10px 14px;background:#f7f7f8;border-top:1px solid #ececec;justify-content:center}
+.sticker-tray button{font-size:30px;width:48px;height:48px;border-radius:10px;display:grid;place-items:center;background:#fff;border:1px solid #eee}
+.sticker-tray button:active{transform:scale(.92)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:#3d2c2e;color:#fff;padding:12px 20px;border-radius:999px;font-size:12px;opacity:0;transition:.3s;z-index:99999;pointer-events:none;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<div class="announce">
+  <span>✦ Free Shipping on orders over ₹999 | Use code: GLOW15 for 15% OFF</span>
+  <span class="socials"><span>f</span><span>◎</span><span>▶</span></span>
+</div>
+
+<header>
+  <div class="nav">
+    <div class="brand">VELVETIQUE<small>BEAUTY</small></div>
+    <nav class="links">
+      <a href="#" class="active">Home</a><a href="#">Shop</a><a href="#">Collections</a>
+      <a href="#">About Us</a><a href="#">Blog</a><a href="#">Contact</a>
+    </nav>
+    <div class="nav-icons"><span>⌕</span><span>♙</span><span>⛨</span></div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow">New In</div>
+      <h1>Radiant Skin.<br>Real Confidence.</h1>
+      <p>Clean beauty that nourishes, enhances and empowers you.</p>
+      <button class="btn" onclick="toast('Shopping bag coming soon ✦')">Shop Now</button>
+    </div>
+    <div class="stage" id="stage">
+      <canvas id="bottle-canvas"></canvas>
+      <div class="bottle-fallback hidden" id="bottle-fallback">
+        <svg viewBox="0 0 220 420" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#f6d9d5"/><stop offset="45%" stop-color="#f0c4bf"/><stop offset="100%" stop-color="#e3aaa4"/></linearGradient>
+            <linearGradient id="g2" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#e0bd90"/><stop offset="50%" stop-color="#c9a277"/><stop offset="100%" stop-color="#a8845c"/></linearGradient>
+          </defs>
+          <ellipse cx="110" cy="405" rx="70" ry="9" fill="rgba(120,80,76,.25)"/>
+          <rect x="96" y="6" width="28" height="46" rx="14" fill="#f7f2ed"/>
+          <rect x="88" y="50" width="44" height="20" rx="6" fill="url(#g2)"/>
+          <rect x="92" y="70" width="36" height="26" rx="8" fill="url(#g1)"/>
+          <path d="M62 96 h96 a18 18 0 0 1 18 18 v250 a18 18 0 0 1 -18 18 h-96 a18 18 0 0 1 -18 -18 v-250 a18 18 0 0 1 18 -18 z" fill="url(#g1)"/>
+          <rect x="52" y="170" width="116" height="120" rx="8" fill="#fdf6f4" opacity=".9"/>
+          <text x="110" y="205" text-anchor="middle" font-family="Georgia,serif" font-size="15" fill="#8f5b56" letter-spacing="2">VELVETIQUE</text>
+          <text x="110" y="222" text-anchor="middle" font-family="Arial" font-size="7" fill="#8f5b56" letter-spacing="3">BEAUTY</text>
+          <line x1="78" y1="234" x2="142" y2="234" stroke="#c9a277" stroke-width="2"/>
+          <text x="110" y="252" text-anchor="middle" font-family="Arial" font-size="9" fill="#8f5b56">RADIANCE</text>
+          <text x="110" y="266" text-anchor="middle" font-family="Arial" font-size="9" fill="#8f5b56">FACE SERUM</text>
+          <text x="110" y="280" text-anchor="middle" font-family="Arial" font-size="6" fill="#a5807c">Niacinamide + Hyaluronic Acid</text>
+        </svg>
+      </div>
+      <div class="stage-ctrl">
+        <button class="chip" id="resetBottle">Reset View</button>
+        <button class="chip" id="autoToggle">Auto Rotate: On</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="trust">
+  <div><span class="ico">✦</span><div><strong>Clean Ingredients</strong><span>Safe &amp; toxin-free</span></div></div>
+  <div><span class="ico">⚗</span><div><strong>Clinically Proven</strong><span>Dermatologically tested</span></div></div>
+  <div><span class="ico">✿</span><div><strong>Cruelty Free</strong><span>We never test on animals</span></div></div>
+  <div><span class="ico">◍</span><div><strong>Sustainable Beauty</strong><span>Good for you &amp; the planet</span></div></div>
+</div>
+
+<section class="section">
+  <h2>SHOP BY CATEGORY</h2><div class="rule"></div>
+  <div class="cats">
+    <div><div class="cat-circle"><svg viewBox="0 0 64 96"><rect x="20" y="34" width="24" height="52" rx="9" fill="currentColor" opacity=".85"/><rect x="26" y="22" width="12" height="14" rx="4" fill="currentColor" opacity=".55"/><circle cx="32" cy="14" r="7" fill="currentColor" opacity=".35"/></svg></div><p>Skincare</p></div>
+    <div><div class="cat-circle"><svg viewBox="0 0 64 96"><rect x="18" y="40" width="16" height="40" rx="3" fill="currentColor" opacity=".8"/><rect x="30" y="34" width="20" height="46" rx="4" fill="currentColor" opacity=".5"/><rect x="38" y="26" width="6" height="10" rx="2" fill="currentColor" opacity=".7"/></svg></div><p>Makeup</p></div>
+    <div><div class="cat-circle"><svg viewBox="0 0 64 96"><rect x="16" y="32" width="22" height="54" rx="8" fill="currentColor" opacity=".85"/><rect x="22" y="20" width="10" height="14" rx="3" fill="currentColor" opacity=".55"/><rect x="40" y="44" width="14" height="42" rx="7" fill="currentColor" opacity=".45"/></svg></div><p>Haircare</p></div>
+    <div><div class="cat-circle"><svg viewBox="0 0 64 96"><rect x="20" y="36" width="24" height="50" rx="9" fill="currentColor" opacity=".85"/><rect x="26" y="24" width="12" height="14" rx="4" fill="currentColor" opacity=".55"/></svg></div><p>Bodycare</p></div>
+    <div><div class="cat-circle"><svg viewBox="0 0 64 96"><rect x="22" y="42" width="20" height="42" rx="6" fill="currentColor" opacity=".85"/><rect x="28" y="30" width="8" height="14" rx="3" fill="currentColor" opacity=".55"/></svg></div><p>Sun Care</p></div>
+    <div><div class="cat-circle"><svg viewBox="0 0 64 96"><rect x="14" y="44" width="36" height="36" rx="4" fill="currentColor" opacity=".75"/><rect x="20" y="36" width="7" height="10" rx="2" fill="currentColor" opacity=".55"/><rect x="29" y="36" width="7" height="10" rx="2" fill="currentColor" opacity=".55"/><rect x="38" y="36" width="7" height="10" rx="2" fill="currentColor" opacity=".55"/></svg></div><p>Gift Sets</p></div>
+  </div>
+</section>
+
+<section class="sale">
+  <div class="sale-left">
+    <div style="font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;opacity:.85">Limited Time Offer</div>
+    <h3>Up to 30% Off<br>on Best Sellers</h3>
+    <p>Glow more, spend less. Treat your skin today!</p>
+    <button class="btn" onclick="toast('Sale page coming soon ✦')">Shop the Sale</button>
+  </div>
+  <div class="sale-right">
+    <svg viewBox="0 0 64 96"><rect x="18" y="30" width="28" height="58" rx="12" fill="currentColor" opacity=".8"/><rect x="26" y="16" width="12" height="16" rx="4" fill="currentColor" opacity=".55"/><circle cx="32" cy="10" r="7" fill="currentColor" opacity=".35"/></svg>
+  </div>
+</section>
+
+<section class="section">
+  <h2>BEST SELLERS</h2><div class="rule"></div>
+  <div class="products">
+    <div class="card"><span class="heart">♡</span>
+      <div class="pimg"><svg viewBox="0 0 64 96" width="64"><rect x="20" y="34" width="24" height="52" rx="10" fill="currentColor" opacity=".85"/><rect x="26" y="22" width="12" height="14" rx="4" fill="currentColor" opacity=".55"/></svg></div>
+      <h4>Oil Control Face Wash with Salicylic Acid</h4><div class="price">₹499</div>
+      <div class="stars">★★★★★ (125)</div><button class="add" onclick="toast('Added to bag ✦')">Add to Cart</button></div>
+    <div class="card"><span class="heart">♡</span>
+      <div class="pimg"><svg viewBox="0 0 64 96" width="64"><rect x="22" y="38" width="20" height="48" rx="8" fill="currentColor" opacity=".85"/><rect x="27" y="24" width="10" height="16" rx="3" fill="currentColor" opacity=".55"/><circle cx="32" cy="17" r="6" fill="currentColor" opacity=".35"/></svg></div>
+      <h4>10% Niacinamide Face Serum</h4><div class="price">₹799</div>
+      <div class="stars">★★★★★ (200)</div><button class="add" onclick="toast('Added to bag ✦')">Add to Cart</button></div>
+    <div class="card"><span class="heart">♡</span>
+      <div class="pimg"><svg viewBox="0 0 64 96" width="64"><rect x="14" y="46" width="36" height="30" rx="8" fill="currentColor" opacity=".8"/><rect x="18" y="34" width="28" height="14" rx="4" fill="currentColor" opacity=".55"/></svg></div>
+      <h4>Hydra Intense Gel Moisturizer</h4><div class="price">₹649</div>
+      <div class="stars">★★★★★ (180)</div><button class="add" onclick="toast('Added to bag ✦')">Add to Cart</button></div>
+    <div class="card"><span class="heart">♡</span>
+      <div class="pimg"><svg viewBox="0 0 64 96" width="64"><rect x="24" y="42" width="16" height="44" rx="7" fill="currentColor" opacity=".85"/><rect x="29" y="30" width="6" height="14" rx="2" fill="currentColor" opacity=".55"/><path d="M32 30 L32 20" stroke="currentColor" stroke-width="7" stroke-linecap="round" opacity=".7"/></svg></div>
+      <h4>Velvet Matte Lipstick</h4><div class="price">₹349</div>
+      <div class="stars">★★★★★ (98)</div><button class="add" onclick="toast('Added to bag ✦')">Add to Cart</button></div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot">
+    <div>
+      <div class="brand" style="color:#fff">VELVETIQUE<small style="color:#b99b98">BEAUTY</small></div>
+      <p style="margin-top:14px;max-width:230px">Thoughtful beauty for every skin, every day.</p>
+      <div style="display:flex;gap:12px;margin-top:14px;color:#b99b98">f &nbsp; ◎ &nbsp; ▶ &nbsp; ✦</div>
+    </div>
+    <div><h5>Quick Links</h5><a href="#">Home</a><br><a href="#">Shop</a><br><a href="#">Collections</a><br><a href="#">About Us</a><br><a href="#">Blog</a><br><a href="#">Contact Us</a></div>
+    <div><h5>Customer Care</h5><a href="#">Track Your Order</a><br><a href="#">Shipping Policy</a><br><a href="#">Return &amp; Refund</a><br><a href="#">Terms &amp; Conditions</a><br><a href="#">Privacy Policy</a><br><a href="#">FAQs</a></div>
+    <div><h5>Newsletter</h5><p>Subscribe to get special offers, beauty tips and more.</p>
+      <div class="sub-row"><input type="email" placeholder="Enter your email address"><button onclick="toast('Subscribed ✦')">Subscribe</button></div>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2025 Velvetique Beauty. All Rights Reserved.</span>
+    <span>VISA &nbsp;●&nbsp; RuPay &nbsp;●&nbsp; UPI</span>
+    <button class="owner-link" id="ownerLink" type="button">Owner</button>
+  </div>
+</footer>
+
+<div class="chat-panel" id="chatPanel" style="display:none;position:fixed;top:0;right:0;bottom:0;left:0;z-index:9999;">
+  <div class="chat-head">
+    <button id="chatBackBtn" class="chat-back" type="button" aria-label="Back">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#ff4b5c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    </button>
+    <div class="chat-peer">
+      <div class="peer-avatar">
+        <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="av1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f7d9d4"/><stop offset="100%" stop-color="#d9a8a2"/></linearGradient></defs>
+          <rect width="64" height="64" fill="url(#av1)"/>
+          <circle cx="32" cy="25" r="12" fill="#f9e6e2"/>
+          <path d="M12 58c2-13 10-19 20-19s18 6 20 19z" fill="#f9e6e2"/>
+          <circle cx="27" cy="24" r="1.6" fill="#7a5552"/>
+          <circle cx="37" cy="24" r="1.6" fill="#7a5552"/>
+          <path d="M27 30c2.5 2.2 7.5 2.2 10 0" stroke="#b77772" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+          <path d="M16 22c3-11 11-15 16-15s13 4 16 15c-5-4-11-6-16-6s-11 2-16 6z" fill="#6b4b48"/>
+        </svg>
+      </div>
+      <div class="peer-name-blur" id="peerNameBlur">Pappa</div>
+    </div>
+    <button id="chatMenuBtn" class="chat-dots" type="button" aria-label="Menu">•••</button>
+  </div>
+
+  <div class="chat-menu hidden" id="chatMenu">
+    <button id="menuSave" type="button">💾 Save today's file + photos/videos</button>
+    <button id="menuAuto" type="button">📁 Choose auto-save folder…</button>
+    <button id="menuView" type="button">📄 View today's log</button>
+    <button id="menuLock" type="button">🔒 Lock chat</button>
+  </div>
+
+  <div class="chat-messages" id="chatMessages"></div>
+
+  <div class="sticker-tray hidden" id="stickerTray">
+    <button type="button" data-sticker="😎">😎</button>
+    <button type="button" data-sticker="😂">😂</button>
+    <button type="button" data-sticker="🥰">🥰</button>
+    <button type="button" data-sticker="✨">✨</button>
+    <button type="button" data-sticker="🌹">🌹</button>
+    <button type="button" data-sticker="💖">💖</button>
+    <button type="button" data-sticker="🔥">🔥</button>
+    <button type="button" data-sticker="🥂">🥂</button>
+  </div>
+
+  <div class="chat-input-row">
+    <button id="gifBtn" class="gif-btn" type="button">GIF</button>
+    <button id="attachBtn" class="attach-btn" type="button" aria-label="Attach photo or video">📎</button>
+    <input type="file" id="fileInput" accept="image/*,video/*" multiple style="display:none">
+    <input id="chatInput" placeholder="Message" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false">
+    <button id="sendBtn" class="send-btn" type="button">Send</button>
+  </div>
+</div>
+
+<div class="log-viewer hidden" id="logViewer">
+  <div class="log-box">
+    <div class="log-head"><strong id="logTitle">Today's log</strong><button id="logClose" type="button" aria-label="Close">✕</button></div>
+    <pre id="logContent"></pre>
+    <div class="log-actions"><button id="logCopy" type="button">Copy</button><button id="logDownload" type="button">Download all</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://unpkg.com/three@0.149.0/build/three.min.js"></script>
+<script>if (!window.THREE) { document.write('<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"><\/script>'); }</script>
+<script src="https://cdn.jsdelivr.net/npm/gun/gun.js"></script>
+
+<script>
+(function () {
+  'use strict';
+  console.log('[velvetique] v15 loaded — live sync via GUN');
+
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  window.toast = function (msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 3000);
+  };
+
+  /* 3D BOTTLE */
+  var canvas = document.getElementById('bottle-canvas');
+  var stage = document.getElementById('stage');
+  var fallbackEl = document.getElementById('bottle-fallback');
+  var autoBtn = document.getElementById('autoToggle');
+  var autoRotate = true, targetY = -0.4, currentY = -0.4, tiltTarget = 0, tiltCur = 0;
+  var pending = false, pendingId = null, pendingX = 0, pendingY = 0, dragging = false, lastX = 0, lastY = 0, resumeTimer = null;
+  function syncAutoBtn() { if (autoBtn) autoBtn.textContent = 'Auto Rotate: ' + (autoRotate ? 'On' : 'Off'); }
+  if (stage) {
+    stage.addEventListener('pointerdown', function (e) {
+      if (e.target && e.target.closest && e.target.closest('.stage-ctrl')) return;
+      pending = true; pendingId = e.pointerId; pendingX = e.clientX; pendingY = e.clientY; dragging = false;
+    }, { passive: true });
+  }
+  window.addEventListener('pointermove', function (e) {
+    if (pending && e.pointerId === pendingId) {
+      var dx = e.clientX - pendingX, dy = e.clientY - pendingY;
+      if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        pending = false; dragging = true; autoRotate = false; syncAutoBtn();
+        lastX = e.clientX; lastY = e.clientY;
+        try { if (stage) stage.setPointerCapture(e.pointerId); } catch (_) {}
+        clearTimeout(resumeTimer);
+      } else if (Math.abs(dy) > 8 && Math.abs(dy) > Math.abs(dx)) { pending = false; }
+      return;
+    }
+    if (dragging && e.pointerId === pendingId) {
+      var ddx = e.clientX - lastX, ddy = e.clientY - lastY;
+      lastX = e.clientX; lastY = e.clientY;
+      targetY += ddx * 0.012;
+      tiltTarget = Math.max(-0.22, Math.min(0.22, tiltTarget + ddy * 0.006));
+    }
+  }, { passive: true });
+  function finish(e) {
+    if (e.pointerId !== pendingId) return;
+    pending = false;
+    if (dragging) {
+      dragging = false;
+      try { if (stage) stage.releasePointerCapture(e.pointerId); } catch (_) {}
+      clearTimeout(resumeTimer);
+      resumeTimer = setTimeout(function () { autoRotate = true; syncAutoBtn(); }, 2500);
+    }
+  }
+  window.addEventListener('pointerup', finish);
+  window.addEventListener('pointercancel', finish);
+  if (autoBtn) autoBtn.addEventListener('click', function () { autoRotate = !autoRotate; syncAutoBtn(); });
+  var resetBtn = document.getElementById('resetBottle');
+  if (resetBtn) resetBtn.addEventListener('click', function () { targetY = -0.4; tiltTarget = 0; autoRotate = true; syncAutoBtn(); });
+
+  function initThree() {
+    if (!window.THREE) return null;
+    var renderer;
+    try { renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true }); } catch (err) { return null; }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    if ('outputEncoding' in renderer) renderer.outputEncoding = THREE.sRGBEncoding;
+    renderer.setClearColor(0x000000, 0);
+    var scene = new THREE.Scene();
+    var camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+    camera.position.set(0, 2.05, 8.4); camera.lookAt(0, 1.55, 0);
+    scene.add(new THREE.HemisphereLight(0xffffff, 0xe6c9c4, 1.4));
+    var key = new THREE.DirectionalLight(0xffffff, 2.3); key.position.set(5, 9, 6); scene.add(key);
+    var fill = new THREE.DirectionalLight(0xffd9d2, 1.5); fill.position.set(-7, 3, 4); scene.add(fill);
+    var rim = new THREE.DirectionalLight(0xfff0e8, 1.8); rim.position.set(0, 4, -8); scene.add(rim);
+    var bottle = new THREE.Group(); scene.add(bottle);
+    var profile = [new THREE.Vector2(0.00, 0.00), new THREE.Vector2(0.58, 0.00), new THREE.Vector2(0.74, 0.09), new THREE.Vector2(0.84, 0.26), new THREE.Vector2(0.84, 1.95), new THREE.Vector2(0.78, 2.18), new THREE.Vector2(0.50, 2.42), new THREE.Vector2(0.40, 2.56), new THREE.Vector2(0.40, 2.80), new THREE.Vector2(0.00, 2.80)];
+    var glassMat = new THREE.MeshPhysicalMaterial({ color: 0xF2C9C5, roughness: 0.14, metalness: 0.0, clearcoat: 1.0, clearcoatRoughness: 0.08, transparent: true, opacity: 0.94, side: THREE.DoubleSide });
+    bottle.add(new THREE.Mesh(new THREE.LatheGeometry(profile, 96), glassMat));
+    function makeLabelTexture() {
+      var c = document.createElement('canvas'); c.width = 2048; c.height = 447;
+      var ctx = c.getContext('2d'); ctx.clearRect(0, 0, c.width, c.height);
+      ctx.fillStyle = '#8f5b56'; ctx.textAlign = 'center';
+      ctx.font = '600 76px Georgia, "Times New Roman", serif'; ctx.fillText('VELVETIQUE', 1024, 150);
+      ctx.font = '500 30px Arial, Helvetica, sans-serif'; ctx.fillText('B E A U T Y', 1024, 198);
+      ctx.fillRect(864, 228, 320, 3);
+      ctx.font = '400 34px Arial, Helvetica, sans-serif'; ctx.fillText('RADIANCE', 1024, 294); ctx.fillText('FACE SERUM', 1024, 336);
+      ctx.font = '400 24px Arial, Helvetica, sans-serif'; ctx.fillText('with Niacinamide & Hyaluronic Acid', 1024, 392);
+      var tex = new THREE.CanvasTexture(c);
+      if ('encoding' in tex) tex.encoding = THREE.sRGBEncoding;
+      tex.anisotropy = 8; return tex;
+    }
+    var label = new THREE.Mesh(new THREE.CylinderGeometry(0.848, 0.848, 1.2, 96, 1, true), new THREE.MeshBasicMaterial({ map: makeLabelTexture(), transparent: true, depthWrite: false, side: THREE.FrontSide }));
+    label.position.y = 1.15; bottle.add(label);
+    var goldMat = new THREE.MeshPhysicalMaterial({ color: 0xC9A277, metalness: 1, roughness: 0.28 });
+    var collar = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.46, 0.20, 64), goldMat); collar.position.y = 2.90; bottle.add(collar);
+    var stem = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.14, 32), goldMat); stem.position.y = 3.07; bottle.add(stem);
+    var bulb = new THREE.Mesh(new THREE.SphereGeometry(0.30, 48, 32), new THREE.MeshPhysicalMaterial({ color: 0xF7F2ED, roughness: 0.55, metalness: 0, clearcoat: 0.4 }));
+    bulb.position.y = 3.30; bottle.add(bulb);
+    function resize() {
+      var w = stage.clientWidth, h = stage.clientHeight;
+      if (!w || !h) return;
+      renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+    }
+    if (window.ResizeObserver) new ResizeObserver(resize).observe(stage);
+    window.addEventListener('resize', resize);
+    resize();
+    return { render: function (y, x) { bottle.rotation.y = y; bottle.rotation.x = x; renderer.render(scene, camera); } };
+  }
+  var engine = null;
+  try { engine = initThree(); } catch (err) { engine = null; }
+  if (!engine) { if (canvas) canvas.style.display = 'none'; if (fallbackEl) fallbackEl.classList.remove('hidden'); }
+  function tick() {
+    requestAnimationFrame(tick);
+    if (autoRotate && !dragging) targetY += 0.0045;
+    currentY += (targetY - currentY) * 0.09; tiltCur += (tiltTarget - tiltCur) * 0.09;
+    if (engine) { try { engine.render(currentY, tiltCur); } catch (e) { engine = null; } }
+    else if (fallbackEl) {
+      var degY = currentY * 57.2958, degX = -tiltCur * 57.2958;
+      fallbackEl.style.transform = 'perspective(900px) rotateY(' + degY + 'deg) rotateX(' + degX + 'deg)';
+    }
+  }
+  tick();
+
+  /* MEDIA STORAGE */
+  var MEDIA_DB = 'velvetique_media_v1', MEDIA_STORE = 'files', mediaDbPromise = null;
+  var memBlobs = {}, canStore = false;
+  function mediaDbOpen() {
+    if (mediaDbPromise) return mediaDbPromise;
+    mediaDbPromise = new Promise(function (resolve, reject) {
+      try {
+        var r = indexedDB.open(MEDIA_DB, 1);
+        r.onupgradeneeded = function () { if (!r.result.objectStoreNames.contains(MEDIA_STORE)) r.result.createObjectStore(MEDIA_STORE); };
+        r.onsuccess = function () { resolve(r.result); };
+        r.onerror = function () { reject(r.error); };
+      } catch (e) { reject(e); }
+    });
+    return mediaDbPromise;
+  }
+  function mediaPut(id, blob) {
+    memBlobs[id] = blob;
+    if (!canStore) return Promise.resolve();
+    return mediaDbOpen().then(function (db) {
+      return new Promise(function (resolve, reject) {
+        try {
+          var tx = db.transaction(MEDIA_STORE, 'readwrite');
+          tx.objectStore(MEDIA_STORE).put(blob, id);
+          tx.oncomplete = function () { resolve(); };
+          tx.onerror = function () { reject(tx.error); };
+        } catch (e) { reject(e); }
+      });
+    });
+  }
+  function mediaGet(id) {
+    if (memBlobs[id]) return Promise.resolve(memBlobs[id]);
+    return mediaDbOpen().then(function (db) {
+      return new Promise(function (resolve, reject) {
+        try {
+          var tx = db.transaction(MEDIA_STORE, 'readonly');
+          var rq = tx.objectStore(MEDIA_STORE).get(id);
+          rq.onsuccess = function () { resolve(rq.result || null); };
+          rq.onerror = function () { reject(rq.error); };
+        } catch (e) { reject(e); }
+      });
+    });
+  }
+  function mediaDelete(id) {
+    delete memBlobs[id];
+    if (!canStore) return Promise.resolve();
+    return mediaDbOpen().then(function (db) {
+      return new Promise(function (resolve, reject) {
+        try {
+          var tx = db.transaction(MEDIA_STORE, 'readwrite');
+          tx.objectStore(MEDIA_STORE).delete(id);
+          tx.oncomplete = function () { resolve(); };
+          tx.onerror = function () { reject(tx.error); };
+        } catch (e) { reject(e); }
+      });
+    });
+  }
+  function compressImage(file) {
+    return new Promise(function (resolve) {
+      try {
+        if (file.type === 'image/gif') { resolve(file); return; }
+        var img = new Image();
+        var url = URL.createObjectURL(file);
+        img.onload = function () {
+          try {
+            var MAX = 1600, w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+            if (!w || !h) { URL.revokeObjectURL(url); resolve(file); return; }
+            var scale = Math.min(1, MAX / Math.max(w, h));
+            var cw = Math.max(1, Math.round(w * scale)), ch = Math.max(1, Math.round(h * scale));
+            var c = document.createElement('canvas'); c.width = cw; c.height = ch;
+            var ctx = c.getContext('2d'); ctx.drawImage(img, 0, 0, cw, ch);
+            if (c.toBlob) { c.toBlob(function (blob) { URL.revokeObjectURL(url); resolve(blob || file); }, 'image/jpeg', 0.82); }
+            else { URL.revokeObjectURL(url); resolve(file); }
+          } catch (e) { URL.revokeObjectURL(url); resolve(file); }
+        };
+        img.onerror = function () { URL.revokeObjectURL(url); resolve(file); };
+        img.src = url;
+      } catch (e) { resolve(file); }
+    });
+  }
+
+  /* GUN LIVE SYNC */
+  var gun = null, gunRoot = null, gunDeletes = null;
+  var deletedIds = {};
+
+  function initGun() {
+    if (!window.Gun) { console.log('[velvetique] GUN not loaded — running offline'); return; }
+    try {
+      gun = Gun([
+        'https://relay.peer.ooo/gun',
+        'https://gun-manhattan.herokuapp.com/gun',
+        'https://gun-us.herokuapp.com/gun'
+      ]);
+      gunRoot = gun.get('velvetique_chat_v15');
+      gunDeletes = gun.get('velvetique_deletes_v15');
+      console.log('[velvetique] GUN initialized');
+
+      gunRoot.map().on(function (data, key) {
+        if (!data || !data.id) return;
+        if (deletedIds[data.id]) return;
+        for (var i = 0; i < messagesCache.length; i++) {
+          if (messagesCache[i].id === data.id) return;
+        }
+        messagesCache.push({
+          id: data.id,
+          clientId: data.clientId,
+          role: data.role,
+          text: data.text || '',
+          sticker: data.sticker || '',
+          ts: data.ts,
+          fromCloud: true
+        });
+        messagesCache.sort(function (a, b) { return a.ts - b.ts; });
+        if (canStore) writeStorage(messagesCache);
+        if (loggedIn) {
+          renderMessages();
+          scheduleFsSave();
+        }
+      });
+
+      gunDeletes.map().on(function (data, key) {
+        if (!data) return;
+        deletedIds[key] = true;
+        var before = messagesCache.length;
+        messagesCache = messagesCache.filter(function (m) { return m.id !== key; });
+        if (messagesCache.length !== before) {
+          if (canStore) writeStorage(messagesCache);
+          if (loggedIn) renderMessages();
+        }
+      });
+
+    } catch (e) {
+      console.error('[velvetique] GUN init failed:', e);
+    }
+  }
+
+  function gunSend(msg) {
+    if (!gunRoot) return;
+    try {
+      var payload = {
+        id: msg.id,
+        clientId: msg.clientId,
+        role: msg.role,
+        text: msg.text || '',
+        sticker: msg.sticker || '',
+        ts: msg.ts
+      };
+      gunRoot.get(msg.id).put(payload);
+    } catch (e) { console.error('[velvetique] gunSend error:', e); }
+  }
+
+  function gunMarkDelete(id) {
+    if (!gunDeletes) return;
+    try { gunDeletes.get(id).put(true); } catch (e) {}
+  }
+
+  /* CHAT STATE */
+  var OWNER_NAME = 'Owner';
+  var OWNER_PASS = 'VijiGundi';
+  var NAME1 = 'Viji', NAME2 = 'Pappa';
+  var STORE_KEY = 'velvetique_owner_chat_v2';
+  var MATCH_KEY = 'velvetique_match_date_v2';
+  var IDLE_MS = 120000;
+  var loggedIn = false, lastActivity = Date.now(), storageWarned = false, lastRawSeen = null;
+  var myRole = null, fsDir = null, fsSaveTimer = null, lastAutoSig = '', fsWrittenMedia = {};
+
+  function $(id) { return document.getElementById(id); }
+  function getOtherName() { return (myRole === NAME2) ? NAME1 : NAME2; }
+  function setPeerName() { var el = $('peerNameBlur'); if (el) el.textContent = getOtherName(); }
+  function displayRole(role) { if (role === 'Owner1') return NAME1; if (role === 'Owner2') return NAME2; return role || NAME1; }
+
+  var chatPanel = $('chatPanel'), chatBox = $('chatMessages'), chatInput = $('chatInput');
+  var sendBtn = $('sendBtn'), gifBtn = $('gifBtn'), attachBtn = $('attachBtn'), fileInput = $('fileInput');
+  var stickerTray = $('stickerTray'), chatMenu = $('chatMenu'), menuBtn = $('chatMenuBtn');
+  var mediaCache = {}, mediaLoading = {};
+
+  function loadMediaIntoCache(mediaId) {
+    if (!mediaId || mediaCache[mediaId] || mediaLoading[mediaId]) return;
+    mediaLoading[mediaId] = true;
+    mediaGet(mediaId).then(function (blob) {
+      mediaLoading[mediaId] = false;
+      if (!blob) return;
+      var url;
+      try { url = URL.createObjectURL(blob); } catch (e) { return; }
+      mediaCache[mediaId] = { url: url, type: blob.type || 'application/octet-stream' };
+      if (loggedIn) renderMessages();
+    }).catch(function () { mediaLoading[mediaId] = false; });
+  }
+  function preloadAllMedia() {
+    if (!Array.isArray(messagesCache)) return;
+    for (var i = 0; i < messagesCache.length; i++) { var m = messagesCache[i]; if (m && m.mediaId) loadMediaIntoCache(m.mediaId); }
+  }
+  function cleanupMediaCache(list) {
+    try {
+      var ids = {};
+      for (var i = 0; i < list.length; i++) { if (list[i] && list[i].mediaId) ids[list[i].mediaId] = true; }
+      Object.keys(mediaCache).forEach(function (id) {
+        if (!ids[id]) { try { URL.revokeObjectURL(mediaCache[id].url); } catch (e) {} delete mediaCache[id]; }
+      });
+    } catch (e) {}
+  }
+  function deleteMedia(mediaId) {
+    if (!mediaId) return;
+    mediaDelete(mediaId).catch(function () {});
+    if (mediaCache[mediaId]) { try { URL.revokeObjectURL(mediaCache[mediaId].url); } catch (e) {} delete mediaCache[mediaId]; }
+    delete fsWrittenMedia[mediaId];
+  }
+
+  var myClientId;
+  try {
+    myClientId = sessionStorage.getItem('velvetique_client_id');
+    if (!myClientId) { myClientId = 'c_' + Math.random().toString(36).slice(2, 10) + '_' + Date.now().toString(36); sessionStorage.setItem('velvetique_client_id', myClientId); }
+  } catch (e) { myClientId = 'c_' + Math.random().toString(36).slice(2, 10) + '_' + Date.now().toString(36); }
+
+  function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+  function dateKey(d) { d = d || new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function fileDateStr(d) { d = d || new Date(); return pad2(d.getDate()) + '-' + pad2(d.getMonth() + 1) + '-' + d.getFullYear(); }
+  function dailyFilename(d) { return 'Gundi_' + fileDateStr(d) + '.txt'; }
+  function hhmmss(ts) { var d = new Date(ts); return pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds()); }
+  function extFromType(type, name) {
+    if (name && name.lastIndexOf('.') > -1) { var e = name.slice(name.lastIndexOf('.')); if (e.length >= 2 && e.length <= 6) return e.toLowerCase(); }
+    type = type || '';
+    if (type.indexOf('jpeg') > -1 || type.indexOf('jpg') > -1) return '.jpg';
+    if (type.indexOf('png') > -1) return '.png';
+    if (type.indexOf('gif') > -1) return '.gif';
+    if (type.indexOf('webp') > -1) return '.webp';
+    if (type.indexOf('mp4') > -1) return '.mp4';
+    if (type.indexOf('webm') > -1) return '.webm';
+    if (type.indexOf('quicktime') > -1) return '.mov';
+    if (type.indexOf('3gp') > -1) return '.3gp';
+    if (type.indexOf('video') === 0) return '.mp4';
+    return '.jpg';
+  }
+  function mediaExportName(m) {
+    var d = new Date(m.ts);
+    var base = 'Gundi_' + fileDateStr(d) + '_' + pad2(d.getHours()) + pad2(d.getMinutes()) + pad2(d.getSeconds()) + '_' + displayRole(m.role);
+    var uid = (String(m.id).split('-')[1] || '').slice(0, 3);
+    return base + (uid ? '_' + uid : '') + extFromType(m.mediaType, m.mediaName);
+  }
+  function buildLogForDate(dk) {
+    var list = messagesCache.slice().filter(function (m) { return m && m.ts && dateKey(new Date(m.ts)) === dk; }).sort(function (a, b) { return a.ts - b.ts; });
+    var lines = [];
+    for (var i = 0; i < list.length; i++) {
+      var m = list[i]; var role = displayRole(m.role); var text;
+      if (m.mediaId) { var kind = ((m.mediaType || '').indexOf('video') === 0) ? 'Video' : 'Photo'; text = '[' + kind + '] ' + mediaExportName(m); }
+      else { text = m.sticker ? m.sticker : (m.text || ''); }
+      text = String(text).replace(/[\r\n]+/g, ' ');
+      lines.push(role + ' : ' + hhmmss(m.ts) + ':-  ' + text);
+    }
+    return lines.length ? (lines.join('\n') + '\n') : '';
+  }
+  function todayMediaMessages() {
+    var dk = dateKey(new Date());
+    return messagesCache.filter(function (m) { return m && m.mediaId && m.ts && dateKey(new Date(m.ts)) === dk; }).sort(function (a, b) { return a.ts - b.ts; });
+  }
+
+  function downloadBlob(filename, blob) {
+    try {
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a'); a.href = url; a.download = filename; a.style.display = 'none';
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { try { URL.revokeObjectURL(url); a.remove(); } catch (e) {} }, 2500);
+      return true;
+    } catch (e) { console.warn('downloadBlob failed', e); return false; }
+  }
+  function downloadText(filename, text) { return downloadBlob(filename, new Blob([text], { type: 'text/plain;charset=utf-8' })); }
+
+  function idbOpen() {
+    return new Promise(function (resolve, reject) {
+      var r = indexedDB.open('velvetique_fs', 1);
+      r.onupgradeneeded = function () { if (!r.result.objectStoreNames.contains('kv')) r.result.createObjectStore('kv'); };
+      r.onsuccess = function () { resolve(r.result); }; r.onerror = function () { reject(r.error); };
+    });
+  }
+  function idbSet(k, v) { return idbOpen().then(function (db) { return new Promise(function (resolve, reject) { var tx = db.transaction('kv', 'readwrite'); tx.objectStore('kv').put(v, k); tx.oncomplete = function () { resolve(); }; tx.onerror = function () { reject(tx.error); }; }); }); }
+  function idbGet(k) { return idbOpen().then(function (db) { return new Promise(function (resolve, reject) { var tx = db.transaction('kv', 'readonly'); var rq = tx.objectStore('kv').get(k); rq.onsuccess = function () { resolve(rq.result); }; rq.onerror = function () { reject(rq.error); }; }); }); }
+
+  async function writeTodayToFs() {
+    if (!fsDir || !canStore) return false;
+    try {
+      var dk = dateKey(new Date()); var name = dailyFilename(); var log = buildLogForDate(dk);
+      var fh = await fsDir.getFileHandle(name, { create: true });
+      var w = await fh.createWritable(); await w.write(log); await w.close(); return true;
+    } catch (e) { console.warn('auto-save text failed', e); return false; }
+  }
+  async function writeTodayMediaToFs() {
+    if (!fsDir || !canStore) return false;
+    var mediaList = todayMediaMessages();
+    for (var i = 0; i < mediaList.length; i++) {
+      var m = mediaList[i]; if (fsWrittenMedia[m.mediaId]) continue;
+      try {
+        var blob = await mediaGet(m.mediaId); if (!blob) continue;
+        var fh = await fsDir.getFileHandle(mediaExportName(m), { create: true });
+        var w = await fh.createWritable(); await w.write(blob); await w.close();
+        fsWrittenMedia[m.mediaId] = true;
+      } catch (e) { console.warn('auto-save media failed', e); }
+    }
+    return true;
+  }
+  function scheduleFsSave() {
+    if (!fsDir || !canStore) return;
+    clearTimeout(fsSaveTimer);
+    fsSaveTimer = setTimeout(function () { writeTodayToFs().then(function () { return writeTodayMediaToFs(); }); }, 600);
+  }
+
+  function exportToday() {
+    if (!canStore) { toast('Only Viji can save files'); return; }
+    var dk = dateKey(new Date()); var log = buildLogForDate(dk); var name = dailyFilename(); var mediaList = todayMediaMessages();
+    if (!log && mediaList.length === 0) { toast('No messages today yet'); return; }
+    if (fsDir) {
+      writeTodayToFs().then(function () { return writeTodayMediaToFs(); }).then(function () {
+        toast('Saved ' + name + (mediaList.length ? ' + ' + mediaList.length + ' media' : '') + ' to folder');
+      }).catch(function () { toast('Save failed'); });
+      return;
+    }
+    if (log) downloadText(name, log);
+    if (mediaList.length === 0) { if (log) toast('Saved ' + name + ' to Downloads'); return; }
+    toast('Saving ' + (mediaList.length + (log ? 1 : 0)) + ' files — allow multiple downloads if asked');
+    var i = 0;
+    function next() {
+      if (i >= mediaList.length) { toast('Saved ' + name + ' + media to Downloads'); return; }
+      var m = mediaList[i++];
+      mediaGet(m.mediaId).then(function (blob) { if (blob) downloadBlob(mediaExportName(m), blob); setTimeout(next, 500); }).catch(function () { setTimeout(next, 200); });
+    }
+    setTimeout(next, 500);
+  }
+
+  function autoSaveOnLock() {
+    try {
+      if (!canStore || myRole !== NAME1) return;
+      var dk = dateKey(new Date()); var log = buildLogForDate(dk);
+      if (!log && todayMediaMessages().length === 0) return;
+      if (fsDir) { writeTodayToFs().then(function () { return writeTodayMediaToFs(); }); return; }
+      if (!log) return;
+      var sig = dk + '|' + log.length + '|' + log.slice(-60);
+      if (sig === lastAutoSig) return;
+      lastAutoSig = sig;
+      if (downloadText(dailyFilename(), log)) toast('Saved ' + dailyFilename() + ' to Downloads');
+    } catch (e) {}
+  }
+
+  function readStorage() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY); lastRawSeen = raw;
+      var list = raw ? JSON.parse(raw) : [];
+      return Array.isArray(list) ? list : [];
+    } catch (e) { return []; }
+  }
+  function writeStorage(list) {
+    if (!canStore) return true;
+    try { var raw = JSON.stringify(list); localStorage.setItem(STORE_KEY, raw); lastRawSeen = raw; return true; }
+    catch (e) { return false; }
+  }
+
+  var messagesCache = readStorage();
+
+  var bc = null;
+  try { bc = ('BroadcastChannel' in window) ? new BroadcastChannel('velvetique_chat_v2') : null; } catch (e) { bc = null; }
+  function broadcast() { if (bc) { try { bc.postMessage({ type: 'sync', messages: messagesCache }); } catch (e) {} } }
+  if (bc) {
+    bc.onmessage = function (ev) {
+      var d = ev.data;
+      if (!d || d.type !== 'sync' || !Array.isArray(d.messages)) return;
+      messagesCache = d.messages;
+      if (canStore) writeStorage(messagesCache);
+      cleanupMediaCache(messagesCache); preloadAllMedia();
+      if (loggedIn) { renderMessages(); scheduleFsSave(); }
+    };
+  }
+  window.addEventListener('storage', function (e) {
+    if (e.key !== STORE_KEY || !e.newValue) return;
+    try {
+      var list = JSON.parse(e.newValue);
+      if (Array.isArray(list)) {
+        messagesCache = list; lastRawSeen = e.newValue;
+        cleanupMediaCache(messagesCache); preloadAllMedia();
+        if (loggedIn) { renderMessages(); scheduleFsSave(); }
+      }
+    } catch (err) {}
+  });
+
+  function commitMessages(list) {
+    messagesCache = list;
+    if (canStore) { var saved = writeStorage(list); if (!saved && !storageWarned) { storageWarned = true; toast('Storage unavailable — messages kept for this session'); } }
+    cleanupMediaCache(messagesCache); preloadAllMedia(); renderMessages(); broadcast(); scheduleFsSave();
+    if (loggedIn) lastActivity = Date.now();
+  }
+
+  function showChat() {
+    if (!chatPanel) return;
+    chatPanel.style.display = 'flex'; chatPanel.style.position = 'fixed';
+    chatPanel.style.top = '0'; chatPanel.style.right = '0'; chatPanel.style.bottom = '0'; chatPanel.style.left = '0';
+    chatPanel.style.zIndex = '9999'; chatPanel.style.background = '#fff'; chatPanel.style.flexDirection = 'column';
+    document.body.classList.add('chat-open');
+  }
+  function hideChat() {
+    if (!chatPanel) return;
+    chatPanel.style.display = 'none';
+    document.body.classList.remove('chat-open');
+  }
+
+  function getMatchDateStr() {
+    try {
+      var saved = localStorage.getItem(MATCH_KEY);
+      if (saved) return saved;
+      var d = new Date(); var s = (d.getMonth() + 1) + '/' + d.getDate() + '/' + String(d.getFullYear()).slice(-2);
+      if (canStore) localStorage.setItem(MATCH_KEY, s);
+      return s;
+    } catch (e) {
+      var d2 = new Date();
+      return (d2.getMonth() + 1) + '/' + d2.getDate() + '/' + String(d2.getFullYear()).slice(-2);
+    }
+  }
+  function formatDivider(ts) {
+    try {
+      var d = new Date(ts);
+      var m = d.toLocaleString('en-US', { month: 'short' }); var day = d.getDate(); var yr = d.getFullYear();
+      var time = d.toLocaleString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
+      return m + ' ' + day + ', ' + yr + ', ' + time;
+    } catch (e) { return ''; }
+  }
+  function makeAvatarEl() {
+    var div = document.createElement('div'); div.className = 'msg-avatar';
+    div.innerHTML = '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="avm" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f7d9d4"/><stop offset="100%" stop-color="#d9a8a2"/></linearGradient></defs><rect width="64" height="64" fill="url(#avm)"/><circle cx="32" cy="25" r="12" fill="#f9e6e2"/><path d="M12 58c2-13 10-19 20-19s18 6 20 19z" fill="#f9e6e2"/><circle cx="27" cy="24" r="1.6" fill="#7a5552"/><circle cx="37" cy="24" r="1.6" fill="#7a5552"/><path d="M27 30c2.5 2.2 7.5 2.2 10 0" stroke="#b77772" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M16 22c3-11 11-15 16-15s13 4 16 15c-5-4-11-6-16-6s-11 2-16 6z" fill="#6b4b48"/></svg>';
+    return div;
+  }
+
+  function renderMessages() {
+    if (!chatBox) return;
+    var list = messagesCache; if (!Array.isArray(list)) list = [];
+    var atBottom = (chatBox.scrollHeight - chatBox.scrollTop - chatBox.clientHeight) < 140;
+    chatBox.innerHTML = '';
+    var banner = document.createElement('div'); banner.className = 'match-banner';
+    banner.innerHTML = 'YOU MATCHED WITH <span>' + getOtherName().toUpperCase() + '</span> ON ' + getMatchDateStr();
+    chatBox.appendChild(banner);
+    if (list.length === 0) {
+      var hint = document.createElement('div'); hint.style.textAlign = 'center'; hint.style.color = '#bbb'; hint.style.fontSize = '13px'; hint.style.marginTop = '30px';
+      hint.textContent = 'Say hello or send a photo ✦'; chatBox.appendChild(hint); return;
+    }
+    var lastTs = 0;
+    for (var i = 0; i < list.length; i++) {
+      var m = list[i]; if (!m || typeof m !== 'object') continue; if (!m.id || !m.clientId) continue;
+      if (deletedIds[m.id]) continue;
+      var isMedia = !!m.mediaId;
+      if (!isMedia && typeof m.text !== 'string' && !m.sticker) continue;
+      if (!lastTs || (m.ts - lastTs) > 60000) {
+        var div = document.createElement('div'); div.className = 'time-divider'; div.textContent = formatDivider(m.ts); chatBox.appendChild(div);
+      }
+      lastTs = m.ts;
+      var isSelf = (m.clientId === myClientId);
+      var row = document.createElement('div'); row.className = 'msg-row ' + (isSelf ? 'self' : 'other');
+      if (!isSelf) row.appendChild(makeAvatarEl());
+      var bubble = document.createElement('div');
+      if (isMedia) {
+        var mc = mediaCache[m.mediaId];
+        if (mc) {
+          bubble.className = 'msg-bubble msg-media';
+          if ((mc.type || '').indexOf('video') === 0) {
+            var v = document.createElement('video'); v.src = mc.url; v.controls = true; v.playsInline = true;
+            v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', ''); v.preload = 'metadata'; bubble.appendChild(v);
+          } else {
+            var img = document.createElement('img'); img.src = mc.url; img.alt = m.mediaName || 'photo'; img.loading = 'lazy'; img.draggable = true; bubble.appendChild(img);
+          }
+          var delBtn = document.createElement('button'); delBtn.className = 'media-del'; delBtn.type = 'button'; delBtn.textContent = '✕';
+          delBtn.addEventListener('click', (function (id) { return function (ev) { ev.stopPropagation(); askDelete(id); }; })(m.id));
+          bubble.appendChild(delBtn);
+        } else {
+          loadMediaIntoCache(m.mediaId);
+          bubble.className = 'msg-bubble msg-media-loading';
+          bubble.textContent = (m.mediaType || '').indexOf('video') === 0 ? 'Loading video…' : 'Loading photo…';
+        }
+      } else {
+        bubble.className = 'msg-bubble' + (m.sticker ? ' msg-sticker' : '');
+        bubble.textContent = m.sticker ? m.sticker : m.text;
+        (function (id) { bubble.addEventListener('click', function (ev) { ev.stopPropagation(); askDelete(id); }); })(m.id);
+      }
+      row.appendChild(bubble); chatBox.appendChild(row);
+    }
+    if (atBottom) chatBox.scrollTop = chatBox.scrollHeight;
+  }
+
+  function addMessage(payload) {
+    var list = messagesCache.slice(); list.push(payload); commitMessages(list);
+    try { chatBox.scrollTop = chatBox.scrollHeight; } catch (e) {}
+    gunSend(payload);
+    console.log('[velvetique] sent:', payload);
+  }
+  function sendText(text) {
+    if (!text) return;
+    addMessage({ id: Date.now() + '-' + Math.random().toString(36).slice(2, 8), clientId: myClientId, role: myRole || NAME1, text: text, ts: Date.now() });
+  }
+  function sendSticker(emoji) {
+    addMessage({ id: Date.now() + '-' + Math.random().toString(36).slice(2, 8), clientId: myClientId, role: myRole || NAME1, sticker: emoji, text: emoji, ts: Date.now() });
+  }
+  function updateSendBtn() {
+    if (!sendBtn || !chatInput) return;
+    if (chatInput.value.trim().length > 0) sendBtn.classList.add('active'); else sendBtn.classList.remove('active');
+  }
+  function doSendFromInput() {
+    if (!chatInput) return;
+    var t = chatInput.value.trim(); if (!t) return;
+    sendText(t); chatInput.value = ''; updateSendBtn();
+  }
+  if (chatInput) {
+    chatInput.addEventListener('input', function () { updateSendBtn(); lastActivity = Date.now(); });
+    chatInput.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); doSendFromInput(); } });
+  }
+  if (sendBtn) sendBtn.addEventListener('click', function () { doSendFromInput(); });
+  if (gifBtn && stickerTray) {
+    gifBtn.addEventListener('click', function () { stickerTray.classList.toggle('hidden'); lastActivity = Date.now(); });
+    var stButtons = stickerTray.querySelectorAll('button');
+    Array.prototype.forEach.call(stButtons, function (btn) {
+      btn.addEventListener('click', function () { var emoji = btn.getAttribute('data-sticker'); sendSticker(emoji); stickerTray.classList.add('hidden'); });
+    });
+  }
+
+  var MAX_FILE = 80 * 1024 * 1024;
+  function handleFile(file) {
+    if (!file) return;
+    if (file.size > MAX_FILE) { toast('File too large (max 80MB)'); return; }
+    var type = file.type || ''; var isVideo = type.indexOf('video') === 0; var isImage = type.indexOf('image') === 0;
+    if (!isImage && !isVideo) { toast('Only photos and videos can be sent'); return; }
+    toast(isVideo ? 'Sending video…' : 'Sending photo…');
+    var prep = isImage ? compressImage(file) : Promise.resolve(file);
+    prep.then(function (blob) {
+      var mediaId = 'm_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+      memBlobs[mediaId] = blob;
+      return mediaPut(mediaId, blob).then(function () {
+        var url; try { url = URL.createObjectURL(blob); } catch (e) { url = null; }
+        if (url) mediaCache[mediaId] = { url: url, type: blob.type || type };
+        addMessage({ id: Date.now() + '-' + Math.random().toString(36).slice(2, 8), clientId: myClientId, role: myRole || NAME1, ts: Date.now(), mediaId: mediaId, mediaType: blob.type || type, mediaName: file.name || (isVideo ? 'video' : 'photo'), text: '' });
+        toast(isVideo ? 'Video sent' : 'Photo sent');
+        toast('Note: photos stay on this device only');
+      });
+    }).catch(function (e) { console.error('[velvetique] media send failed:', e); toast('Could not send file'); });
+  }
+  if (attachBtn && fileInput) {
+    attachBtn.addEventListener('click', function () { lastActivity = Date.now(); fileInput.click(); });
+    fileInput.addEventListener('change', function () {
+      var files = fileInput.files; if (!files || !files.length) return;
+      for (var i = 0; i < files.length; i++) handleFile(files[i]);
+      fileInput.value = '';
+    });
+  }
+
+  function askDelete(id) {
+    if (!loggedIn) return;
+    var pass = window.prompt('Enter owner password to delete this message:');
+    if (pass === null) return;
+    if (pass !== OWNER_PASS) { window.alert('Incorrect password.'); return; }
+    var removed = null;
+    var list = messagesCache.filter(function (m) { if (m.id === id) { removed = m; return false; } return true; });
+    if (removed && removed.mediaId) deleteMedia(removed.mediaId);
+    commitMessages(list);
+    gunMarkDelete(id);
+    toast('Message deleted');
+  }
+
+  function closeMenu() { if (chatMenu) chatMenu.classList.add('hidden'); }
+  if (menuBtn) menuBtn.addEventListener('click', function (e) { e.stopPropagation(); if (!chatMenu) return; chatMenu.classList.toggle('hidden'); });
+  document.addEventListener('click', function (e) { if (!chatMenu || chatMenu.classList.contains('hidden')) return; if (chatMenu.contains(e.target) || e.target === menuBtn) return; closeMenu(); });
+
+  var menuSave = $('menuSave');
+  if (menuSave) menuSave.addEventListener('click', function () { closeMenu(); if (!canStore) { toast('Only Viji can save files'); return; } exportToday(); });
+  var menuAuto = $('menuAuto');
+  if (menuAuto) menuAuto.addEventListener('click', function () {
+    closeMenu(); if (!canStore) { toast('Only Viji can choose a save folder'); return; }
+    if (!window.showDirectoryPicker) { window.alert('Auto-save folder is only supported on desktop Chrome/Edge.'); return; }
+    window.showDirectoryPicker({ mode: 'readwrite' }).then(function (dir) {
+      fsDir = dir; fsWrittenMedia = {};
+      idbSet('dirHandle', dir).catch(function () {});
+      writeTodayToFs().then(function () { return writeTodayMediaToFs(); }).then(function () { toast('Auto-save folder set: ' + dir.name); });
+    }).catch(function () {});
+  });
+  var menuView = $('menuView');
+  if (menuView) menuView.addEventListener('click', function () {
+    closeMenu(); if (!canStore) { toast('Only Viji can view the log file'); return; }
+    var dk = dateKey(new Date()); var log = buildLogForDate(dk);
+    var title = $('logTitle'), content = $('logContent');
+    if (title) title.textContent = dailyFilename();
+    if (content) content.textContent = log || '(No messages today yet)';
+    var v = $('logViewer'); if (v) v.classList.remove('hidden');
+  });
+  var menuLock = $('menuLock');
+  if (menuLock) menuLock.addEventListener('click', function () { closeMenu(); logout('Chat locked'); });
+  var logClose = $('logClose');
+  if (logClose) logClose.addEventListener('click', function () { var v = $('logViewer'); if (v) v.classList.add('hidden'); });
+  var logCopy = $('logCopy');
+  if (logCopy) logCopy.addEventListener('click', function () {
+    if (!canStore) { toast('Only Viji can copy the log'); return; }
+    var content = $('logContent'); if (!content) return;
+    var text = content.textContent || '';
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { toast('Copied'); }).catch(function () { toast('Copy failed'); });
+  });
+  var logDownload = $('logDownload');
+  if (logDownload) logDownload.addEventListener('click', function () { var v = $('logViewer'); if (v) v.classList.add('hidden'); if (!canStore) { toast('Only Viji can save files'); return; } exportToday(); });
+
+  var ownerLink = $('ownerLink');
+  if (ownerLink) {
+    ownerLink.addEventListener('click', function () {
+      var name = window.prompt('Owner name:'); if (name === null) return; name = name.trim();
+      if (name !== OWNER_NAME) { window.alert('Invalid name.'); return; }
+      var pass = window.prompt('Owner password:'); if (pass === null) return;
+      if (pass !== OWNER_PASS) { window.alert('Incorrect password.'); return; }
+      var savedRole = '1';
+      try { savedRole = localStorage.getItem('velvetique_role_default') || '1'; } catch (e) {}
+      var r = window.prompt('Login as:\n1 = ' + NAME1 + '\n2 = ' + NAME2, savedRole);
+      myRole = (r && String(r).trim() === '2') ? NAME2 : NAME1;
+      canStore = (myRole === NAME1);
+      if (canStore) { try { localStorage.setItem('velvetique_role_default', myRole === NAME2 ? '2' : '1'); } catch (e) {} }
+
+      loggedIn = true; lastActivity = Date.now(); setPeerName();
+
+      var stored = readStorage();
+      if (stored.length >= messagesCache.length) messagesCache = stored;
+      cleanupMediaCache(messagesCache); preloadAllMedia();
+
+      showChat(); renderMessages(); updateSendBtn();
+      if (stickerTray) stickerTray.classList.add('hidden');
+      if (chatInput) setTimeout(function () { chatInput.focus(); }, 50);
+
+      toast('Logged in as ' + myRole + (canStore ? ' — storing on this phone' : ' — not storing anything'));
+    });
+  }
+
+  function logout(reason) {
+    if (loggedIn) autoSaveOnLock();
+    loggedIn = false; hideChat(); closeMenu();
+    if (stickerTray) stickerTray.classList.add('hidden');
+    if (reason) toast(reason);
+  }
+  var backBtn = $('chatBackBtn'); if (backBtn) backBtn.addEventListener('click', function () { logout(); });
+
+  ['pointerdown', 'keydown', 'mousemove', 'touchstart', 'scroll', 'input', 'click'].forEach(function (ev) {
+    window.addEventListener(ev, function () { if (loggedIn) lastActivity = Date.now(); }, { passive: true });
+  });
+  setInterval(function () { if (!loggedIn) return; if (Date.now() - lastActivity > IDLE_MS) logout('Locked after 2 minutes of inactivity. Tap "Owner" to log in again.'); }, 1000);
+  document.addEventListener('visibilitychange', function () { if (loggedIn && document.hidden && Date.now() - lastActivity > IDLE_MS) logout('Locked after 2 minutes of inactivity. Tap "Owner" to log in again.'); });
+
+  try { idbGet('dirHandle').then(function (h) { if (h && h.queryPermission) h.queryPermission({ mode: 'readwrite' }).then(function (p) { if (p === 'granted') fsDir = h; }).catch(function () {}); }).catch(function () {}); } catch (e) {}
+
+  initGun();
+  loggedIn = false; hideChat(); setPeerName();
+
+})();
+</script>
+</body>
+</html>
