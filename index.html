@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Velvetique Beauty — Radiant Skin. Real Confidence.</title>
-<!-- VERSION v15 - live chat via GUN -->
+<!-- VERSION v16 - live chat via ntfy.sh -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -99,8 +99,6 @@ footer a:hover{color:#fff}
 .peer-avatar{width:38px;height:38px;border-radius:50%;overflow:hidden;flex-shrink:0;background:linear-gradient(140deg,#f2d7d3,#d9b0aa);display:grid;place-items:center;border:1px solid #eee}
 .peer-avatar svg{width:100%;height:100%}
 .peer-name-blur{font-size:17px;font-weight:500;color:#777;filter:blur(4px);user-select:none;white-space:nowrap;letter-spacing:.02em}
-.live-dot{width:8px;height:8px;border-radius:50%;background:#bbb;display:inline-block;margin-left:6px;transition:.3s}
-.live-dot.on{background:#2ecc71;box-shadow:0 0 8px rgba(46,204,113,.6)}
 .chat-dots{width:44px;height:44px;display:grid;place-items:center;flex-shrink:0;color:#ff4b5c;font-size:26px;font-weight:700;letter-spacing:2px;line-height:1;border-radius:50%}
 .chat-menu{position:absolute;top:62px;right:12px;background:#fff;border:1px solid #e5e5e5;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.18);z-index:10001;display:flex;flex-direction:column;min-width:250px;overflow:hidden}
 .chat-menu button{padding:12px 16px;text-align:left;font-size:14px;color:#222;border-bottom:1px solid #f0f0f0}
@@ -139,6 +137,14 @@ footer a:hover{color:#fff}
 .sticker-tray{display:flex;gap:8px;flex-wrap:wrap;padding:10px 14px;background:#f7f7f8;border-top:1px solid #ececec;justify-content:center}
 .sticker-tray button{font-size:30px;width:48px;height:48px;border-radius:10px;display:grid;place-items:center;background:#fff;border:1px solid #eee}
 .sticker-tray button:active{transform:scale(.92)}
+.log-viewer{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(0,0,0,.5);z-index:10002;display:flex;align-items:center;justify-content:center;padding:18px}
+.log-box{background:#fff;border-radius:12px;width:100%;max-width:520px;max-height:80vh;display:flex;flex-direction:column;overflow:hidden}
+.log-head{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid #eee}
+.log-head button{font-size:18px;color:#888;padding:4px 8px}
+#logContent{flex:1;overflow:auto;padding:14px 16px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.7;white-space:pre-wrap;word-break:break-word;color:#222;background:#fafafa}
+.log-actions{display:flex;gap:10px;padding:12px 16px;border-top:1px solid #eee;justify-content:flex-end}
+.log-actions button{background:#2b8cff;color:#fff;padding:9px 16px;border-radius:8px;font-size:13px}
+.log-actions button:last-child{background:#3d2c2e}
 .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:#3d2c2e;color:#fff;padding:12px 20px;border-radius:999px;font-size:12px;opacity:0;transition:.3s;z-index:99999;pointer-events:none;max-width:90vw;text-align:center}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
@@ -336,12 +342,11 @@ footer a:hover{color:#fff}
 
 <script src="https://unpkg.com/three@0.149.0/build/three.min.js"></script>
 <script>if (!window.THREE) { document.write('<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"><\/script>'); }</script>
-<script src="https://cdn.jsdelivr.net/npm/gun/gun.js"></script>
 
 <script>
 (function () {
   'use strict';
-  console.log('[velvetique] v15 loaded — live sync via GUN');
+  console.log('[velvetique] v16 loaded — live via ntfy');
 
   var toastEl = document.getElementById('toast');
   var toastTimer = null;
@@ -544,79 +549,76 @@ footer a:hover{color:#fff}
     });
   }
 
-  /* GUN LIVE SYNC */
-  var gun = null, gunRoot = null, gunDeletes = null;
+  /* ============== NTFY LIVE SYNC ============== */
+  var NTFY_TOPIC = 'velvetique_viji_pappa_778899';
+  var NTFY_BASE = 'https://ntfy.sh/' + NTFY_TOPIC;
+  var ws = null, wsReconnectTimer = null;
   var deletedIds = {};
 
-  function initGun() {
-    if (!window.Gun) { console.log('[velvetique] GUN not loaded — running offline'); return; }
+  function initLive() {
+    connectWebSocket();
+  }
+
+  function connectWebSocket() {
     try {
-      gun = Gun([
-        'https://relay.peer.ooo/gun',
-        'https://gun-manhattan.herokuapp.com/gun',
-        'https://gun-us.herokuapp.com/gun'
-      ]);
-      gunRoot = gun.get('velvetique_chat_v15');
-      gunDeletes = gun.get('velvetique_deletes_v15');
-      console.log('[velvetique] GUN initialized');
+      if (ws) { try { ws.close(); } catch (e) {} }
+      ws = new WebSocket('wss://ntfy.sh/' + NTFY_TOPIC + '/ws');
+      ws.onopen = function () {
+        console.log('[ntfy] connected live');
+      };
+      ws.onmessage = function (ev) {
+        try {
+          var outer = JSON.parse(ev.data);
+          if (!outer || outer.event !== 'message' || !outer.message) return;
+          var d = JSON.parse(outer.message);
+          if (!d || !d.type) return;
 
-      gunRoot.map().on(function (data, key) {
-        if (!data || !data.id) return;
-        if (deletedIds[data.id]) return;
-        for (var i = 0; i < messagesCache.length; i++) {
-          if (messagesCache[i].id === data.id) return;
-        }
-        messagesCache.push({
-          id: data.id,
-          clientId: data.clientId,
-          role: data.role,
-          text: data.text || '',
-          sticker: data.sticker || '',
-          ts: data.ts,
-          fromCloud: true
-        });
-        messagesCache.sort(function (a, b) { return a.ts - b.ts; });
-        if (canStore) writeStorage(messagesCache);
-        if (loggedIn) {
-          renderMessages();
-          scheduleFsSave();
-        }
-      });
-
-      gunDeletes.map().on(function (data, key) {
-        if (!data) return;
-        deletedIds[key] = true;
-        var before = messagesCache.length;
-        messagesCache = messagesCache.filter(function (m) { return m.id !== key; });
-        if (messagesCache.length !== before) {
-          if (canStore) writeStorage(messagesCache);
-          if (loggedIn) renderMessages();
-        }
-      });
-
+          if (d.type === 'msg' && d.id) {
+            if (deletedIds[d.id]) return;
+            for (var i = 0; i < messagesCache.length; i++) {
+              if (messagesCache[i].id === d.id) return;
+            }
+            messagesCache.push({
+              id: d.id,
+              clientId: d.clientId,
+              role: d.role,
+              text: d.text || '',
+              sticker: d.sticker || '',
+              ts: d.ts,
+              fromCloud: true
+            });
+            messagesCache.sort(function (a, b) { return a.ts - b.ts; });
+            if (canStore) writeStorage(messagesCache);
+            if (loggedIn) { renderMessages(); scheduleFsSave(); }
+          } else if (d.type === 'del' && d.id) {
+            deletedIds[d.id] = true;
+            var before = messagesCache.length;
+            messagesCache = messagesCache.filter(function (m) { return m.id !== d.id; });
+            if (messagesCache.length !== before) {
+              if (canStore) writeStorage(messagesCache);
+              if (loggedIn) renderMessages();
+            }
+          }
+        } catch (e) {}
+      };
+      ws.onclose = function () {
+        clearTimeout(wsReconnectTimer);
+        wsReconnectTimer = setTimeout(connectWebSocket, 3000);
+      };
+      ws.onerror = function () {};
     } catch (e) {
-      console.error('[velvetique] GUN init failed:', e);
+      clearTimeout(wsReconnectTimer);
+      wsReconnectTimer = setTimeout(connectWebSocket, 3000);
     }
   }
 
-  function gunSend(msg) {
-    if (!gunRoot) return;
+  function sendLive(payload) {
     try {
-      var payload = {
-        id: msg.id,
-        clientId: msg.clientId,
-        role: msg.role,
-        text: msg.text || '',
-        sticker: msg.sticker || '',
-        ts: msg.ts
-      };
-      gunRoot.get(msg.id).put(payload);
-    } catch (e) { console.error('[velvetique] gunSend error:', e); }
-  }
-
-  function gunMarkDelete(id) {
-    if (!gunDeletes) return;
-    try { gunDeletes.get(id).put(true); } catch (e) {}
+      fetch(NTFY_BASE, {
+        method: 'POST',
+        body: JSON.stringify(payload)
+      }).catch(function () {});
+    } catch (e) {}
   }
 
   /* CHAT STATE */
@@ -947,7 +949,7 @@ footer a:hover{color:#fff}
   function addMessage(payload) {
     var list = messagesCache.slice(); list.push(payload); commitMessages(list);
     try { chatBox.scrollTop = chatBox.scrollHeight; } catch (e) {}
-    gunSend(payload);
+    sendLive({ type: 'msg', id: payload.id, clientId: payload.clientId, role: payload.role, text: payload.text || '', sticker: payload.sticker || '', ts: payload.ts });
     console.log('[velvetique] sent:', payload);
   }
   function sendText(text) {
@@ -995,7 +997,6 @@ footer a:hover{color:#fff}
         if (url) mediaCache[mediaId] = { url: url, type: blob.type || type };
         addMessage({ id: Date.now() + '-' + Math.random().toString(36).slice(2, 8), clientId: myClientId, role: myRole || NAME1, ts: Date.now(), mediaId: mediaId, mediaType: blob.type || type, mediaName: file.name || (isVideo ? 'video' : 'photo'), text: '' });
         toast(isVideo ? 'Video sent' : 'Photo sent');
-        toast('Note: photos stay on this device only');
       });
     }).catch(function (e) { console.error('[velvetique] media send failed:', e); toast('Could not send file'); });
   }
@@ -1017,7 +1018,8 @@ footer a:hover{color:#fff}
     var list = messagesCache.filter(function (m) { if (m.id === id) { removed = m; return false; } return true; });
     if (removed && removed.mediaId) deleteMedia(removed.mediaId);
     commitMessages(list);
-    gunMarkDelete(id);
+    deletedIds[id] = true;
+    sendLive({ type: 'del', id: id });
     toast('Message deleted');
   }
 
@@ -1104,7 +1106,7 @@ footer a:hover{color:#fff}
 
   try { idbGet('dirHandle').then(function (h) { if (h && h.queryPermission) h.queryPermission({ mode: 'readwrite' }).then(function (p) { if (p === 'granted') fsDir = h; }).catch(function () {}); }).catch(function () {}); } catch (e) {}
 
-  initGun();
+  initLive();
   loggedIn = false; hideChat(); setPeerName();
 
 })();
